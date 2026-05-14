@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Captcha Reader</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Captcha Reader</h1>
+    <div class="buttons">
+      <button id="scanBtn">Scan captcha</button>
+      <button id="fillBtn" disabled>Fill captcha</button>
+    </div>
+    <div class="field">
+      <label for="captchaText">Detected text</label>
+      <textarea id="captchaText" rows="4" readonly></textarea>
+    </div>
+    <div id="status" class="status">Ready</div>
+  </div>
+  <script src="local-ocr.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
