@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DAST Page Inspector</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">PASSIVE DAST</p>
+        <h1>DAST Scanner</h1>
+      </div>
+      <span id="status" class="status">Ready</span>
+    </header>
+    <p id="page" class="page">Open a webpage to begin.</p>
+    <section class="allowlist" aria-labelledby="allowlist-title">
+      <div class="section-heading">
+        <h2 id="allowlist-title">Allowed domains</h2>
+        <span id="domain-count" class="count">0</span>
+      </div>
+      <form id="domain-form">
+        <label class="sr-only" for="domain-input">Add an allowed domain</label>
+        <div class="domain-entry">
+          <input id="domain-input" name="domain" type="text" placeholder="example.com" autocomplete="off" spellcheck="false">
+          <button type="submit" aria-label="Add allowed domain">Add</button>
+        </div>
+      </form>
+      <p class="help">Scans run only on these domains and their subdomains.</p>
+      <ul id="domain-list" class="domain-list"></ul>
+    </section>
+    <button id="scan" type="button">Scan current page</button>
+    <section id="summary" class="summary" hidden></section>
+    <section id="results" aria-live="polite">
+      <p class="empty">Run a scan to inspect the active tab.</p>
+    </section>
+    <footer>Passive checks only. Findings are heuristics, not proof of exploitability.</footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
